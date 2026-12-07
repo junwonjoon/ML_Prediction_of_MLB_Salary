@@ -66,11 +66,21 @@ table { border-collapse:collapse;width:100% }
 td,th { text-align:right;padding:6px 3px;border-bottom:1px solid var(--rule) }
 td:first-child,th:first-child { text-align:left }
 .stats td:nth-child(2) { font-weight:740;font-size:1.35rem }
-.above,#result .above strong { color:#175638 }.below,#result .below strong { color:#883b14 }
+.stats .above { color:#175638 }
+.stats .below { color:#883b14 }
+#result .under { --near:#b74d54; --far:#ac0011 }
+#result .over { --near:#487c55; --far:#006624 }
+#result :is(.under,.over) strong {
+  color:var(--near);
+  color:color-mix(in srgb, var(--far) var(--miss), var(--near));
+}
 .salaries { justify-content:space-between; margin-top:12px }
 .salaries strong,#estimate strong,#result strong { display:block;color:var(--ink);font-size:clamp(18px,2vw,28px) }
 #result { display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:10px;font-size:.84rem }
 #result strong { font-size:1.1rem }
+#result .outcome { flex-basis:100%; padding:8px 12px; border-radius:7px; background:#eee; }
+#result .user-win { background:#e3efff; color:#164479 }
+#result .model-win { background:#f1e7f7; color:#60337a }
 #estimate { margin:6px 0 }
 p:empty,[hidden] { display:none!important }
 .plot { grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) }
