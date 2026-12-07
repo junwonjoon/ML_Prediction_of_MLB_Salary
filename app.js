@@ -145,12 +145,34 @@ function result() {
   const box = byId("result");
   box.replaceChildren();
   if (!revealed) return;
-  const margin = Math.round(current.salary-seasons[current.yearID].salary);
-  const comparison = payLine("Vs. "+current.yearID+" average", margin ? money(Math.abs(margin))+(margin>0 ? " above" : " below") : "At average");
-  comparison.className = margin>0 ? "above" : margin<0 ? "below" : "";
-  box.append(payLine("Actual salary",money(current.salary)),comparison,payLine("Model error",signedMoney(current[model.value],current.salary)));
+  const actual = current.salary;
+  const estimate = Math.round(current[model.value]);
   const guess = byId("guess").valueAsNumber;
-  if (Number.isFinite(guess)) box.append(payLine("Your error",signedMoney(guess,current.salary)));
+  function errorLine(label, amount) {
+    const line = payLine(label,signedMoney(amount,actual));
+    if (amount !== actual) {
+      line.className = amount < actual ? "under" : "over";
+      const relativeError = Math.abs(amount - actual) / actual;
+      line.style.setProperty("--miss", Math.min(relativeError, 1) * 100 + "%");
+    }
+    return line;
+  }
+  if (Number.isFinite(guess)) {
+    const userMiss = Math.abs(guess-actual);
+    const modelMiss = Math.abs(estimate-actual);
+    const outcome = document.createElement("strong");
+    outcome.className = "outcome";
+    if (userMiss === modelMiss) {
+      outcome.textContent = "Tie — equally close";
+    } else {
+      const userWon = userMiss < modelMiss;
+      outcome.classList.add(userWon ? "user-win" : "model-win");
+      outcome.textContent = (userWon ? "You win" : "Model wins")+" — closer by "+money(Math.abs(userMiss-modelMiss));
+    }
+    box.append(outcome);
+  }
+  box.append(payLine("Actual salary",money(actual)),errorLine("Model error",estimate));
+  if (Number.isFinite(guess)) box.append(errorLine("Your error",guess));
 }
 const visibleCharts = new Set();
 function chart() { visibleCharts.forEach(drawChart); }
