@@ -1,5 +1,11 @@
-# ML_Prediction_of_MLB_Salary
-The Salary Scorecard is an interactive site where you can explore MLB stats, guess a player’s salary, and compare your guess with the machine's predictions and actual salary. 
+# The Salary Scorecard
 
 ## Link
-Use https://junwonjoon.github.io/ML_Prediction_of_MLB_Salary/ to run it on browser
+
+[Open The Salary Scorecard in your browser](https://junwonjoon.github.io/ML_Prediction_of_MLB_Salary/).
+
+## About
+
+I built and trained the MLB salary models. I used AI to generate the site so you can easily visualize and interact with their predictions.
+
+Open `index.html` in a browser to guess a salary and compare it with the actual pay. XGBoost uses batting stats and team. A second model blends random forest and XGBoost using prior salary.
